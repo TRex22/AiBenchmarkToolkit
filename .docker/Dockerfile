@@ -1,7 +1,7 @@
 # Anaconda Environment build
-# docker build --platform linux/amd64 -t initial_py311_grad_cam_py_torch-v1 .
-# docker tag 521e95886276 initial_py311_grad_cam_py_torch-v1:latest
-# docker push initial_py311_grad_cam_py_torch-v1:latest
+# docker build --platform linux/amd64 -t initial_py313_grad_cam_py_torch-v2 .
+# docker tag initial_py313_grad_cam_py_torch-v2 initial_py313_grad_cam_py_torch-v2:latest
+# docker push initial_py313_grad_cam_py_torch-v2:latest
 
 FROM continuumio/miniconda3:latest
 
@@ -16,11 +16,11 @@ RUN apt-get install -y --no-install-recommends libdbus-glib-1-dev libgirepositor
 
 RUN apt-get -y upgrade
 
-COPY initial_py311_grad_cam_py_torch-v1.yml .
+COPY initial_py313_grad_cam_py_torch.yml .
 
 RUN conda init bash
 
-RUN CONDA_VERBOSITY=1 conda env create -f initial_py311_grad_cam_py_torch-v1.yml --name custom-environment && conda clean --all -y && find /opt/conda/pkgs/ -delete
+RUN CONDA_VERBOSITY=1 conda env create -f initial_py313_grad_cam_py_torch.yml --name custom-environment && conda clean --all -y && find /opt/conda/pkgs/ -delete
 
 RUN echo "conda activate custom-environment" > ~/.bashrc
 RUN echo "Make sure pytorch is installed:"
